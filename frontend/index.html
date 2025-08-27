@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SehatSaathi — Multilingual Health Chatbot</title>
+  <style>
+    :root{
+      --bg:#f6fbf9; --card:#ffffff; --accent:#1f9d8a; --muted:#6b7280; --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 24px rgba(15,23,42,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f0fbf8 0%, #f6fbf9 100%);color:#082032}
+    .wrap{max-width:1100px;margin:32px auto;padding:18px}
+
+    /* Header / logo */
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:14px;box-shadow:var(--shadow)}
+    .brand{line-height:1}
+    .brand h1{margin:0;font-size:20px;color:var(--accent)}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+    /* Layout */
+    .grid{display:grid;grid-template-columns: 1fr 360px;gap:20px}
+    .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+
+    /* Chat area */
+    .chat-window{display:flex;flex-direction:column;height:620px}
+    .messages{flex:1;overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:10px}
+    .msg{max-width:78%;padding:10px 12px;border-radius:12px;font-size:14px}
+    .user{align-self:flex-end;background:linear-gradient(135deg,#e6ffe9,#d9f6ef)}
+    .bot{align-self:flex-start;background:#f3f6ff}
+
+    .controls{display:flex;gap:8px;padding-top:8px}
+    .controls input[type=text]{flex:1;padding:10px;border-radius:10px;border:1px solid #e6eef0}
+    .controls button{background:var(--accent);color:white;padding:10px 12px;border-radius:10px;border:none}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Right column */
+    .info h3{margin:0 0 8px 0}
+    .info .item{background:linear-gradient(180deg,#fff,#fbfffd);padding:12px;border-radius:10px;margin-bottom:10px;border:1px solid #eef6f3}
+    .badge{display:inline-block;padding:6px 8px;border-radius:999px;font-weight:600;font-size:12px;background:rgba(31,157,138,0.12);color:var(--accent)}
+
+    /* language selector */
+    .top-controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    select{padding:8px;border-radius:8px;border:1px solid #e6eef0}
+
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:880px){.grid{grid-template-columns:1fr}.chat-window{height:520px}.logo{display:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <!-- Simple SVG logo for SehatSaathi -->
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+          <img src="c:\Users\Dell\Documents\logo.jpg" alt="logo" class="logo">
+
+          <rect width="64" height="64" rx="14" fill="#ffffff"/>
+          <path d="M32 14c-1.7 0-3 1.3-3 3v6h6v-6c0-1.7-1.3-3-3-3z" fill="#1f9d8a"/>
+          <path d="M19 34c0-7.2 5.8-13 13-13s13 5.8 13 13v8.5c0 4.9-4 8.9-8.9 8.9H27.9C23 51.4 19 47.4 19 42.5V34z" fill="#7fe7d5"/>
+          <circle cx="32" cy="28" r="3" fill="#ffffff" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="brand">
+        <h1>SehatSaathi</h1>
+        <p>Your Multilingual Health Chatbot</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="top-controls">
+          <div>
+            <span class="small">Logged in demo</span>
+          </div>
+          <div>
+            <label class="small">Language</label>
+            <select id="lang">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chat-window">
+          <div id="messages" class="messages"></div>
+
+          <div class="controls">
+            <input id="userText" type="text" placeholder="Ask about symptoms, prevention or vaccines..." />
+            <button id="sendBtn">Send</button>
+          </div>
+          <div style="margin-top:8px" class="small">Tip: Try "Dengue symptoms", "How to prevent malaria", or "Polio vaccine schedule"</div>
+        </div>
+      </div>
+
+      <div class="card info">
+        <h3>Quick Info</h3>
+        <div class="item">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <strong>Vaccination Reminder</strong>
+              <div class="small">Polio: 0–5 yrs • COVID: 18+ booster</div>
+            </div>
+            <div class="badge">Reminder</div>
+          </div>
+        </div>
+
+        <div class="item">
+          <strong>Outbreak Alert</strong>
+          <div class="small">🚨 Demo: Dengue cases rising in Delhi. Use repellents and remove standing water.</div>
+        </div>
+
+        <div class="item">
+          <strong>Prevention Tips</strong>
+          <ul style="margin:8px 0 0 18px;padding:0;color:#334155">
+            <li>Drink boiled/clean water</li>
+            <li>Use mosquito nets/repellents</li>
+            <li>Wash hands before eating</li>
+            <li>Keep surroundings dry</li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <strong>About</strong>
+          <div class="small">SehatSaathi is a hackathon demo. Data shown is sample/demo data—replace with official sources for production.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>Built for Hackathon • SehatSaathi demo</footer>
+  </div>
+
+  <script>
+    // Simple Q&A knowledge base (lowercased keys)
+    const qaEnglish = {
+      "dengue symptoms": "Common dengue symptoms: high fever, severe headache, pain behind the eyes, joint/muscle pain, rash. Seek medical help if you see bleeding, severe abdominal pain, or persistent vomiting.",
+      "what are dengue symptoms": "Common dengue symptoms: high fever, severe headache, pain behind the eyes, joint/muscle pain, rash.",
+      "how to prevent malaria": "Prevention: sleep under treated mosquito nets, wear long-sleeved clothes, use mosquito repellent, remove standing water around the home.",
+      "polio vaccine schedule": "Polio drops are given to children up to 5 years of age under local immunization drives. Follow the schedule from your local health centre.",
+      "when is polio vaccination": "Polio drops are given to children up to 5 years of age. Check local drive dates for exact timing.",
+      "covid booster": "Adults should follow government guidance for COVID booster doses. Check with your local health centre for availability.",
+      "any outbreak alert": "Demo alert: Dengue cases rising in Delhi this week. Use repellents and remove stagnant water."
+    };
+
+    // Small Hindi translation map (for demo) - in production use translation API
+    const hiMap = {
+      "dengue symptoms": "Dengue ke aam lakshan: tez bukhar, tez sar dard, aankhon ke peeche dard, jodon/maaspehiyon me dard, daane (rash). Agar bleeding ya bahut zyada dard ho to turant doctor se milen.",
+      "how to prevent malaria": "Bachav: machhar se bachne ke liye treated mosquito net use karein, lambi baahu wale kapde pehnein, repellent ka istemal karein, ghar ke aas paas khade paani ko hataen.",
+      "polio vaccine schedule": "Polio ki boonden bachchon ko 0-5 saal tak di jaati hain. Local health centre par schedule check karein.",
+      "any outbreak alert": "Demo alert: Is hafte Delhi mein Dengue ke case badhe hain. Repellent ka upyog karein aur khade paani ko hataen."
+    };
+
+    const messagesEl = document.getElementById('messages');
+    const userText = document.getElementById('userText');
+    const sendBtn = document.getElementById('sendBtn');
+    const lang = document.getElementById('lang');
+
+    function addMessage(text, who){
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who==='user'?'user':'bot');
+      div.innerText = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function botReply(input){
+      const lc = input.trim().toLowerCase();
+      // exact match or substring search
+      let answer = null;
+      for(const k in qaEnglish){
+        if(lc.includes(k)) { answer = qaEnglish[k]; break; }
+      }
+      if(!answer) answer = "Sorry, I don't have that information yet. Try: 'Dengue symptoms' or 'Polio vaccine schedule'.";
+      if(lang.value === 'hi'){
+        // look up a Hindi translation if available, otherwise fallback to english
+        for(const k in hiMap){ if(lc.includes(k)) { answer = hiMap[k]; break; } }
+      }
+      return answer;
+    }
+
+    sendBtn.addEventListener('click', ()=>{
+      const text = userText.value.trim();
+      if(!text) return;
+      addMessage(text, 'user');
+      userText.value = '';
+      // Simulate thinking
+      setTimeout(()=>{
+        const reply = botReply(text);
+        addMessage(reply, 'bot');
+      }, 550);
+    });
+
+    userText.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ sendBtn.click(); }});
+
+    // welcome message
+    setTimeout(()=>{
+      addMessage('Namaste! I am SehatSaathi. Ask about symptoms, prevention or vaccines. (Try: Dengue symptoms)', 'bot');
+    }, 400);
+  </script>
+</body>
+</html>
